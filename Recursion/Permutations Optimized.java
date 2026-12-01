@@ -1,3 +1,6 @@
+import java.util.List; 
+import java.util.ArrayList; 
+
 class Solution {
  
     private void swap(int[] arr , int a , int b){
@@ -9,7 +12,7 @@ class Solution {
     
     private void helper(int[] nums , int position, List<List<Integer>> ans){
         
-           if(position == nums.length){
+           if(position == nums.length ){
              // valid permutation
              List<Integer> list = new ArrayList<>();
 
@@ -36,4 +39,16 @@ class Solution {
         
        return ans; 
     }
+}
+
+class Main{
+  public static void main(String[] args){
+    
+    int[] arr = new int[]{1, 2, 3}; 
+
+    List<List<Integer>> ans = new Solution().permute(arr); 
+
+    System.out.println(ans); 
+
+  }
 }

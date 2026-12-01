@@ -6,7 +6,7 @@ class Solution {
     private void helper(int[] nums , boolean[] visited, List<Integer> subset, List<List<Integer>> ans){
        
            if(subset.size() == nums.length){
-             // valid subset 
+             // valid permutation
              ans.add(new ArrayList<>(subset));
              return; 
            }

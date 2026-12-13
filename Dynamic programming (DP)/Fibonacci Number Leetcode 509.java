@@ -1,3 +1,4 @@
+//====================== Top Down Approach ( Memoization ) ===========================
 class Solution {
     
     // Top Down Approach
@@ -20,6 +21,35 @@ class Solution {
         int[] DP = new int[n + 1];
 
         Arrays.fill(DP , -1);
+
+        return fibonacciOf(n, DP);
+    }
+}
+
+//====================== Bottom Up Approach (Tabulation ) ===========================
+class Solution {
+    
+    // Bottom Up Approach
+    private int fibonacciOf(int n, int[] DP){
+       
+       if(n == 0) return 0;
+       
+       // base case
+       DP[0] = 0;
+       DP[1] = 1;
+
+       for(int i = 2; i <= n; i++){
+          
+          DP[i] = DP[i - 1] + DP[i - 2];
+       }
+
+       return DP[n];
+        
+    }
+
+    public int fib(int n) {
+        
+        int[] DP = new int[n + 1];
 
         return fibonacciOf(n, DP);
     }

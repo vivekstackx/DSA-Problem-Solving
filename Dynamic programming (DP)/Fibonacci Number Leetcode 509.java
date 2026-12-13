@@ -1,3 +1,5 @@
+// DP :)  Recurssive -> Top Down -> Bottom Up -> Space Optimization
+
 //====================== Top Down Approach ( Memoization ) ===========================
 class Solution {
     
@@ -50,6 +52,38 @@ class Solution {
     public int fib(int n) {
         
         int[] DP = new int[n + 1];
+
+        return fibonacciOf(n, DP);
+    }
+}
+
+//====================== Space Optimization Approach ===========================
+class Solution {
+    
+    // Space Optimization Approach
+    private int fibonacciOf(int n, int[] DP){
+     
+      DP[0] = 0;
+      DP[1] = 1;
+      DP[2] = 1;
+
+      for(int i = 3; i <= n; i++){
+        
+        // shifting
+         DP[0] = DP[1];
+         DP[1] = DP[2];
+         DP[2] = DP[0] + DP[1];
+
+      }
+      
+      return DP[2];
+    }
+
+    public int fib(int n) {
+        
+        if(n == 0) return 0;
+
+        int[] DP = new int[3];
 
         return fibonacciOf(n, DP);
     }

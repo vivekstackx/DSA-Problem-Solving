@@ -1,6 +1,6 @@
 // DP :)  Recurssive -> Top Down -> Bottom Up -> Space Optimization
 
-//====================== Recurssive Approach ===========================
+//====================== Recurssive Approach ( Brute Force Recursion ) ===========================
 class Solution {
     
     public int fib(int n) {
@@ -10,7 +10,7 @@ class Solution {
         return fib(n - 1) + fib(n - 2);
     }
 }
-
+// DP Applying on Recursion Code
 //====================== Top Down Approach ( Memoization ) ===========================
 class Solution {
     

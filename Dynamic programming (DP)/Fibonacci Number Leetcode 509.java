@@ -1,5 +1,16 @@
 // DP :)  Recurssive -> Top Down -> Bottom Up -> Space Optimization
 
+//====================== Recurssive Approach ===========================
+class Solution {
+    
+    public int fib(int n) {
+        
+        if(n <= 1) return n;
+
+        return fib(n - 1) + fib(n - 2);
+    }
+}
+
 //====================== Top Down Approach ( Memoization ) ===========================
 class Solution {
     

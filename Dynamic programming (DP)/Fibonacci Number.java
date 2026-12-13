@@ -1,0 +1,26 @@
+class Solution {
+    
+    // Top Down Approach
+    private int fibonacciOf(int n, int[] DP){
+
+      // Step 1: Base Case
+         if(n <= 1) return n;
+
+      // Step 2: Memoization Check ( Agar kisi subproblem ka answer pehle calculate ho chuka hai, toh dobara recursion chalane ki zaroorat nahi. )
+         if(DP[n] != -1) return DP[n];
+
+      // Step 3: Store the Answer ( Dono smaller subproblems ke answers calculate karke DP array mein store kar rahe ho. )
+         DP[n] = fibonacciOf(n - 1 , DP) + fibonacciOf(n - 2, DP);
+
+         return DP[n];
+    }
+
+    public int fib(int n) {
+        
+        int[] DP = new int[n + 1];
+
+        Arrays.fill(DP , -1);
+
+        return fibonacciOf(n, DP);
+    }
+}

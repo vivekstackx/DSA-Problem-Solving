@@ -1,4 +1,4 @@
-// =======================  # Dynamic Programming (DP) – Notes ==============================================
+// ===================  # Dynamic Programming (DP) – Notes =====================
 
 ## Day 1: Introduction to DP (Fibonacci)
 

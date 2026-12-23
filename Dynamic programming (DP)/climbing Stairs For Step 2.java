@@ -63,4 +63,32 @@ class Solution {
     }
 }
 //------------------------------- space optimization 
+class Solution {
 
+    private int climbing(int stair){
+      
+        if(stair == 0) return 0;
+
+        int[] DP = new int[3];
+        
+        DP[0] = 1;
+        DP[1] = 1;
+
+         while(stair > 1){
+
+            DP[2] = DP[1];
+            DP[1] = DP[0];
+            DP[0] = DP[1] + DP[2];
+
+            stair--;
+         }
+
+         return DP[0];
+        
+    }
+
+    public int climbStairs(int n) {
+               
+        return climbing(n);
+    }
+}

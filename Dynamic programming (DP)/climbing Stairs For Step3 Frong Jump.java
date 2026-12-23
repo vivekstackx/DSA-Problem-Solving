@@ -1,3 +1,4 @@
+// recusion 
 class Solution {
 
     private static int climbing(int stair, int n){
@@ -16,7 +17,7 @@ class Solution {
     }
 }
 
-//------------------------------
+//------------------------------ top down
 class Solution {
 
     private static int climbing(int stair, int n, int[] DP){
@@ -41,4 +42,33 @@ class Solution {
     }
 }
 
-//----------------------
+//---------------------- bottom up
+class Solution {
+
+    private static int climbing(int stair){
+      
+         if(stair == 1) return 1;
+         if(stair == 2) return 2;
+         
+         int[] DP = new int[stair];
+         
+         DP[stair - 1] = 1;
+         DP[stair - 2] = 2;
+         DP[stair - 3] = 4;
+         
+         for(int i = stair - 4; i >= 0; i--){
+             
+             DP[i] = DP[i + 1] + DP[i + 2] + DP[i + 3];
+         }
+         
+         return DP[0];
+    }
+    
+    static int countWays(int n) {
+        
+       return climbing(n);
+    }
+}
+
+//----------------------- space optmiazaion 
+

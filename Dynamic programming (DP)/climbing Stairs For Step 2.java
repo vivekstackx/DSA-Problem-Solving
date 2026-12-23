@@ -14,5 +14,29 @@ class Solution {
         return climbing(0 , n);
     }
 }
-//------------------------------------------
+//----------------------------------------- top down
+class Solution {
+
+    private int climbing(int stair, int n , int[] DP){
+        
+         if(n == 0) return 0;
+         if(stair == n) return 1;
+         if(stair > n) return 0;
+
+         if(DP[stair] != -1) return DP[stair];
+        
+         DP[stair] = climbing(stair + 1 , n , DP) + climbing(stair + 2 , n , DP);
+         
+         return DP[stair];
+    }
+
+    public int climbStairs(int n) {
+        
+        int[] DP = new int[n];
+        Arrays.fill(DP, -1);
+
+        return climbing(0 , n , DP);
+    }
+}
+//---------------------------------------- bottom up
 

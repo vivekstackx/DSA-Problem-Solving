@@ -40,4 +40,32 @@ class Solution {
     }
 }
 //------------------------------------
+class Solution {
+
+ private static int climbing(int stair){
+   
+     if(stair == 0) return 0;
+     if(stair == 1) return 1;
+     
+     int[] DP = new int[stair + 1];
+     
+     DP[0] = 1;
+     DP[1] = 1;
+     DP[2] = 2;
+     
+     for(int i = 3; i <= stair; i++){
+         
+         DP[i] = DP[i - 1] + DP[i - 2] + DP[i - 3];
+     }
+     
+     return DP[stair];
+ }
+ 
+    static int countWays(int n) {
+        
+        return climbing(n);
+    }
+}
+//--------------------------------
+
 

@@ -39,4 +39,28 @@ class Solution {
     }
 }
 //---------------------------------------- bottom up
+class Solution {
+
+    private int climbing(int stair){
+      
+       if(stair == 0) return 0;
+
+       int[] DP = new int[stair + 1];
+
+       DP[stair] = 1;
+       DP[stair - 1] = 1;
+
+       for(int i = stair - 2; i >= 0; i--){
+        DP[i] = DP[i + 1] + DP[i + 2];
+       }
+
+       return DP[0];
+    }
+
+    public int climbStairs(int n) {
+               
+        return climbing(n);
+    }
+}
+//------------------------------- space optimization 
 

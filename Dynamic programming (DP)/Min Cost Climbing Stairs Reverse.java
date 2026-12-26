@@ -61,3 +61,28 @@ class Solution {
     }
 }
 //---------- space otpimazion
+class Solution {
+
+    private int minCost(int n, int[] cost){
+       
+         int[] DP = new int[3];
+
+         DP[1] = 0;
+         DP[2] = 0;
+
+         for(int i = 2; i <= n; i++){
+
+            DP[0] = DP[1];
+            DP[1] = DP[2];
+
+            DP[2] = Math.min(DP[0] + cost[i - 2] , DP[1] + cost[i - 1]);
+         }
+
+         return DP[2];
+    }
+
+    public int minCostClimbingStairs(int[] cost) {
+        
+        return minCost(cost.length, cost);
+    }
+}

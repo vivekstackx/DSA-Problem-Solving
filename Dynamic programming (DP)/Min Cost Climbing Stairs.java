@@ -69,3 +69,33 @@ class Solution {
     }
 }
 //-------------------- space optimization
+class Solution {
+    
+    private int minCost(int n, int[] cost, int[] DP){
+
+        DP[0] = 0;
+        DP[1] = 0;
+
+        for(int i = n - 1; i >= 0; i--){
+
+            // shifting
+            DP[2] = DP[1];
+            DP[1] = DP[0];
+
+            DP[0] = cost[i] + Math.min(DP[1] , DP[2]);
+        }
+
+        return DP[0];
+    }
+
+    public int minCostClimbingStairs(int[] cost) {
+        
+        int[] DP = new int[3];
+
+        int minCostStartFromZero = minCost(cost.length, cost, DP);
+        int minCostStartFromOne = DP[1];
+
+        return Math.min(minCostStartFromZero, minCostStartFromOne);
+    
+    }
+}

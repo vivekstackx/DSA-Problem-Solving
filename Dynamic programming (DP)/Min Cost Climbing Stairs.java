@@ -10,10 +10,36 @@ class Solution {
 
     public int minCostClimbingStairs(int[] cost) {
         
-        int startFromZero = minCost(0, cost.length, cost);
-        int startFromOne =  minCost(1, cost.length, cost);
+        int minCostStartFromZero = minCost(0, cost.length, cost);
+        int minCostStartFromOne =  minCost(1, cost.length, cost);
 
-        return Math.min(startFromZero, startFromOne);
+        return Math.min(minCostStartFromZero, minCostStartFromOne);
     }
 }
-//------------------
+//------------------ top down
+class Solution {
+
+    private int minCost(int stair, int n , int[] cost, int[] DP){
+        
+           if(stair >= n) return 0;
+           
+           if(DP[stair] != -1) return DP[stair];
+
+         DP[stair] = cost[stair] + Math.min(minCost(stair + 1, n, cost, DP), minCost(stair + 2, n, cost, DP));
+
+         return DP[stair];
+    }
+
+    public int minCostClimbingStairs(int[] cost) {
+        
+         int[] DP = new int[cost.length];
+
+        Arrays.fill(DP , -1);
+
+        int minCostStartFromZero = minCost(0, cost.length, cost, DP);
+        int minCostStartFromOne = DP[1];
+
+        return Math.min(minCostStartFromZero , minCostStartFromOne);
+    }
+}
+//---------------------bottom up

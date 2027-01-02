@@ -61,4 +61,44 @@ class Solution {
         
     }
 }
+// bottom up----------
+
+class Solution {
+    
+    private int minEnergy(int k , int[] energy){
+        
+        int n = energy.length;
+        
+        int[] DP = new int[n];
+        
+        DP[0] = 0;
+        
+        int stair = 1;
+        
+        while(stair < n){
+            
+            int result = Integer.MAX_VALUE;
+            
+            for(int i = 1; i <= k && i <= stair; i++){
+                
+                int x = Math.abs(energy[stair] - energy[stair - i]) + DP[stair - i];
+                
+                result = Math.min(result , x);
+            }
+            
+            DP[stair] = result;
+            stair++;
+        }
+        
+        return DP[n - 1];
+    }
+    
+    
+    public int minimizeCost(int k, int arr[]) {
+        
+        return minEnergy(k, arr);
+        
+    }
+}
+// ---- space optimization ----------
 

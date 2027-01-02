@@ -102,3 +102,81 @@ class Solution {
 }
 // ---- space optimization ----------
 
+class Solution {
+    
+    
+    private void helper(int stair, int k , int[] energy, int[] DP){
+        
+        int result = Integer.MAX_VALUE;
+        
+        for(int i = 1; i <= k && i <= stair; i++){
+            
+            int x = Math.abs(energy[stair] - energy[stair - i]) + DP[k - i];
+            
+            result = Math.min(result , x);
+        }
+        
+        DP[k] = result;
+        
+    }
+    
+    
+    private int minEnergy(int k, int[] energy){
+     
+      int[] DP = new int[k + 1];
+      
+      
+      DP[1] = 0;
+      
+      int stair = 1;
+      
+      while(stair <= DP.length - 2){
+          
+          int result = Integer.MAX_VALUE;
+          
+          for(int i = 1; i <= k && i <= stair; i++){
+              
+              int x = Math.abs(energy[stair] - energy[stair - i]) + DP[stair - i + 1];
+              
+              result = Math.min(result , x);
+          }
+          
+          DP[stair + 1] = result;
+          stair++;
+          
+      }
+      
+      for(int i = 1; i < DP.length; i++){
+          
+          DP[i - 1] = DP[i];
+      }
+      
+      stair  = k;
+      
+      while(stair < energy.length){
+          
+          helper(stair , k, energy, DP);
+          
+        for(int i = 1; i < DP.length; i++){
+          
+          DP[i - 1] = DP[i];
+        }
+        
+        stair++;
+          
+      }
+      
+      
+      
+      return DP[k];
+      
+    }
+    
+    
+    public int minimizeCost(int k, int arr[]) {
+        
+        k = Math.min(k , arr.length);
+        
+        return minEnergy(k, arr);
+    }
+}

@@ -1,4 +1,7 @@
-// recursion
+ // 1. Recursion (Brute Force)
+    // Time Complexity: O(k^n) upper bound
+    // Space Complexity: O(n)
+
 
 class Solution {
     
@@ -25,7 +28,11 @@ class Solution {
         
     }
 }
-// top down ---------
+
+// 2. Top-Down (Memoization)
+// Time Complexity: O(n * k)
+// Space Complexity: O(n)
+
 
 class Solution {
     
@@ -61,7 +68,11 @@ class Solution {
         
     }
 }
-// bottom up----------
+
+// 3. Bottom-Up (Tabulation)
+// Time Complexity: O(n * k)
+// Space Complexity: O(n)
+
 
 class Solution {
     
@@ -100,7 +111,10 @@ class Solution {
         
     }
 }
-// ---- space optimization ----------
+
+// 4. Space Optimization (Sliding Window)
+// Time Complexity: O(n * k)
+// Space Complexity: O(k)
 
 class Solution {
     
@@ -125,7 +139,8 @@ class Solution {
      
       int[] DP = new int[k + 1];
       
-      
+        // Calculate the initial k DP states
+        
       DP[1] = 0;
       
       int stair = 1;
@@ -145,12 +160,14 @@ class Solution {
           stair++;
           
       }
-      
+
+     // shifting
       for(int i = 1; i < DP.length; i++){
           
           DP[i - 1] = DP[i];
       }
-      
+
+     // Slide the window for remaining stairs
       stair  = k;
       
       while(stair < energy.length){
@@ -165,9 +182,7 @@ class Solution {
         stair++;
           
       }
-      
-      
-      
+    
       return DP[k];
       
     }
